@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SummitsLead.Tech — システム開発とアプリの開発</title>
+<meta name="description" content="SummitsLead.Tech は、システムエンジニアとしての業務委託（システムの設計・開発）と、山座同定アプリ「山座AR」をはじめとするスマートフォンアプリの開発・提供を行う個人事業です。">
+<meta property="og:title" content="SummitsLead.Tech">
+<meta property="og:description" content="システムの設計・開発の業務委託と、スマートフォンアプリの開発・提供を行っています。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://summitslead.jp/">
+<meta property="og:image" content="https://summitslead.jp/assets/sanza_fg.jpg">
+<link rel="icon" href="assets/icons/sanza.webp">
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#ffffff; --fg:#1d1f22; --sub:#5b6067; --line:#e3e4e1; --accent:#2b6e4f; --accent-fg:#ffffff;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#141518; --card:#1d1f23; --fg:#ececea; --sub:#a3a7ad; --line:#2e3136; --accent:#5fb48a; --accent-fg:#0f1a14; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8;font-size:16px}
+  a{color:var(--accent)}
+  header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:.02em;color:var(--fg);text-decoration:none}
+  .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:14px}
+  .nav ul a{color:var(--sub);text-decoration:none}
+  .nav ul a:hover{color:var(--fg)}
+  .hero{position:relative;overflow:hidden}
+  .hero img{display:block;width:100%;height:clamp(220px,38vw,380px);object-fit:cover;object-position:center 40%}
+  .hero .cap{position:absolute;inset:auto 0 0 0;padding:28px 0;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff}
+  .hero .credit{position:absolute;top:8px;right:12px;font-size:11px;color:#fff;opacity:.8;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .hero h1{margin:0;font-size:clamp(24px,4.2vw,38px);line-height:1.35}
+  .hero p{margin:6px 0 0;font-size:clamp(14px,2vw,17px);opacity:.92}
+  section{padding:56px 0 8px}
+  h2{font-size:24px;margin:0 0 6px}
+  .lead{color:var(--sub);margin:0 0 24px}
+  .apps{display:flex;flex-direction:column;gap:18px}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .app.main{grid-column:1/-1}
+  .app .head{display:flex;gap:14px;align-items:center}
+  .app img.icon{width:64px;height:64px;border-radius:16px;flex:none;background:var(--line)}
+  .app h3{margin:0;font-size:17px;line-height:1.5}
+  .app .tag{font-size:12px;color:var(--sub)}
+  .app p{margin:0;color:var(--sub);font-size:15px}
+  .app ul{margin:0;padding-left:1.2em;color:var(--sub);font-size:15px}
+  .shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+  .shots img{height:300px;width:auto;border-radius:12px;border:1px solid var(--line);flex:none;scroll-snap-align:start;background:var(--line)}
+  .app .links{margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .badge{display:inline-block;line-height:0;margin-left:-6px}
+  .badge img{height:60px;width:auto}
+  .btn{display:inline-block;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--accent-fg)}
+  .btn.ghost{color:var(--accent);background:transparent}
+  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--sub);font-size:15px}
+  table.info{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  table.info th,table.info td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+  table.info tr:last-child th,table.info tr:last-child td{border-bottom:none}
+  table.info th{width:9em;color:var(--sub);font-weight:600;white-space:nowrap}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .contact p{margin:0 0 6px}
+  footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media (max-width:560px){
+    .nav ul{gap:12px;font-size:13px}
+    .shots img{height:240px}
+    table.info th{width:auto;display:block;padding-bottom:0;border-bottom:none}
+    table.info td{display:block;padding-top:2px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="/">SummitsLead.Tech</a>
+    <ul>
+      <li><a href="#services">事業内容</a></li>
+      <li><a href="#apps">アプリ</a></li>
+      <li><a href="#about">事業者情報</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="assets/sanza_fg.jpg" alt="山座AR の3D表示で描いた山並みと日の出" width="1024" height="500">
+  <span class="credit">山座AR の3D表示（地形: 国土地理院）</span>
+  <div class="cap"><div class="wrap">
+    <h1>確かな仕組みを、<br>確かな技術で。</h1>
+    <p>システム開発の業務委託と、スマートフォンアプリの開発・提供を行っています。</p>
+  </div></div>
+</div>
+
+<main class="wrap">
+
+  <section id="services">
+    <h2>事業内容</h2>
+    <p class="lead">SummitsLead.Tech は、次の 2 つを柱とする個人事業です。</p>
+    <div class="svc">
+      <article class="card">
+        <h3>システム開発の業務委託</h3>
+        <p>フリーランスのシステムエンジニアとして、企業のシステム開発プロジェクトに参加しています。要件の整理・設計・実装・テストまで、プロジェクトの必要に合わせてお引き受けします。</p>
+      </article>
+      <article class="card">
+        <h3>スマートフォンアプリの開発・提供</h3>
+        <p>自社のアプリを企画から開発・運用まで一貫して手がけ、Google Play で提供しています。iPhone 版（App Store）の準備も進めています。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="apps">
+    <h2>アプリ</h2>
+    <p class="lead">自社で開発し、Google Play で公開しているアプリです。</p>
+
+    <div class="apps">
+      <article class="app" id="sanza">
+        <div class="head">
+          <img class="icon" src="assets/icons/sanza.webp" alt="" width="64" height="64">
+          <div>
+            <h3>山座AR - ARと3Dで山座同定 -</h3>
+            <div class="tag">山座同定 ・ Android（iPhone 版を準備中）</div>
+          </div>
+        </div>
+        <p>スマートフォンのカメラを山に向けるだけで、見えている山の名前と標高を画面に表示します。</p>
+        <ul>
+          <li>カメラ（AR）・3D・2D 地図の 3 つの表示で、目の前の山並みを確かめられます</li>
+          <li>完全オフラインで動作。電波の届かない山の上でも使えます</li>
+          <li>地形データは国土地理院の標高データをもとにしています</li>
+        </ul>
+        <div class="shots">
+          <img src="assets/shots/sanza-1.webp" alt="山座AR - ARと3Dで山座同定 - の画面 1" loading="lazy">
+          <img src="assets/shots/sanza-2.webp" alt="山座AR - ARと3Dで山座同定 - の画面 2" loading="lazy">
+          <img src="assets/shots/sanza-3.webp" alt="山座AR - ARと3Dで山座同定 - の画面 3" loading="lazy">
+          <img src="assets/shots/sanza-4.webp" alt="山座AR - ARと3Dで山座同定 - の画面 4" loading="lazy">
+        </div>
+        <div class="links">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=jp.summitslead.sanza"><img src="assets/google-play-badge-ja.png" alt="Google Play で手に入れよう" width="155" height="60"></a>
+          <a class="btn ghost" href="https://messy-runner-b78.notion.site/AR-3eb0334c6143805d8e66c61c1cf126d2">プライバシーポリシー</a>
+        </div>
+      </article>
+
+      <article class="app" id="tossfornotion">
+        <div class="head">
+          <img class="icon" src="assets/icons/tossfornotion.webp" alt="" width="64" height="64">
+          <div>
+            <h3>Toss for Notion</h3>
+            <div class="tag">ウィジェット＆メモ ・ Android</div>
+          </div>
+        </div>
+        <p>思いついたことを、ホーム画面から素早く Notion へ送れるメモアプリです。</p>
+        <div class="shots">
+          <img src="assets/shots/toss-1.webp" alt="Toss for Notion の画面 1" loading="lazy">
+          <img src="assets/shots/toss-2.webp" alt="Toss for Notion の画面 2" loading="lazy">
+          <img src="assets/shots/toss-3.webp" alt="Toss for Notion の画面 3" loading="lazy">
+        </div>
+        <div class="links">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=jp.summitslead.tossfornotion"><img src="assets/google-play-badge-ja.png" alt="Google Play で手に入れよう" width="155" height="60"></a>
+          <a class="btn ghost" href="https://www.notion.so/Toss-for-Notion-2f60334c614380d488b0ce46f18ab2a1">プライバシーポリシー</a>
+        </div>
+      </article>
+
+      <article class="app" id="sumemo">
+        <div class="head">
+          <img class="icon" src="assets/icons/sumemo.webp" alt="" width="64" height="64">
+          <div>
+            <h3>素メモ（SuMemo）</h3>
+            <div class="tag">シンプルメモ帳 ・ Android</div>
+          </div>
+        </div>
+        <p>素早く、素のまま。開いてすぐ書ける、シンプルなメモ帳です。</p>
+        <div class="shots">
+          <img src="assets/shots/sumemo-1.webp" alt="素メモ（SuMemo） の画面 1" loading="lazy">
+          <img src="assets/shots/sumemo-2.webp" alt="素メモ（SuMemo） の画面 2" loading="lazy">
+          <img src="assets/shots/sumemo-3.webp" alt="素メモ（SuMemo） の画面 3" loading="lazy">
+        </div>
+        <div class="links">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=jp.summitslead.sumemo"><img src="assets/google-play-badge-ja.png" alt="Google Play で手に入れよう" width="155" height="60"></a>
+          <a class="btn ghost" href="https://messy-runner-b78.notion.site/SuMemo-3900334c6143801badfbdbcd155099a9">プライバシーポリシー</a>
+        </div>
+      </article>
+
+      <article class="app" id="summitsdrawer">
+        <div class="head">
+          <img class="icon" src="assets/icons/summitsdrawer.webp" alt="" width="64" height="64">
+          <div>
+            <h3>Summits Drawer</h3>
+            <div class="tag">リスト型アプリドロワー ・ Android</div>
+          </div>
+        </div>
+        <p>インストールしたアプリをリストで見渡し、すぐに起動できるアプリドロワーです。</p>
+        <div class="shots">
+          <img src="assets/shots/drawer-1.webp" alt="Summits Drawer の画面 1" loading="lazy">
+          <img src="assets/shots/drawer-2.webp" alt="Summits Drawer の画面 2" loading="lazy">
+          <img src="assets/shots/drawer-3.webp" alt="Summits Drawer の画面 3" loading="lazy">
+        </div>
+        <div class="links">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=jp.summitslead.summitsdrawer"><img src="assets/google-play-badge-ja.png" alt="Google Play で手に入れよう" width="155" height="60"></a>
+          <a class="btn ghost" href="https://messy-runner-b78.notion.site/Summits-Drawer-3450334c61438034a450ceb18e7c686d">プライバシーポリシー</a>
+        </div>
+      </article>
+
+      <article class="app" id="smtlauncher">
+        <div class="head">
+          <img class="icon" src="assets/icons/smtlauncher.webp" alt="" width="64" height="64">
+          <div>
+            <h3>SMT Launcher</h3>
+            <div class="tag">パイランチャー＆エッジポインター ・ Android</div>
+          </div>
+        </div>
+        <p>画面の端から呼び出すパイメニューで、アプリや操作に片手ですばやく届くランチャーです。</p>
+        <div class="shots">
+          <img src="assets/shots/smt-1.webp" alt="SMT Launcher の画面 1" loading="lazy">
+          <img src="assets/shots/smt-2.webp" alt="SMT Launcher の画面 2" loading="lazy">
+          <img src="assets/shots/smt-3.webp" alt="SMT Launcher の画面 3" loading="lazy">
+        </div>
+        <div class="links">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=jp.summitslead.smtlauncher"><img src="assets/google-play-badge-ja.png" alt="Google Play で手に入れよう" width="155" height="60"></a>
+          <a class="btn ghost" href="https://messy-runner-b78.notion.site/SMT-Launcher-3820334c614380bbaad6c58c7cca145b">プライバシーポリシー</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>事業者情報</h2>
+    <p class="lead">About us</p>
+    <table class="info">
+      <tr><th>事業者名</th><td>SummitsLead.Tech</td></tr>
+      <tr><th>代表者</th><td>Mitsuru Shirotori</td></tr>
+      <tr><th>事業形態</th><td>個人事業</td></tr>
+      <tr><th>事業内容</th><td>システムの設計・開発の業務委託<br>スマートフォンアプリの企画・開発・提供（Android・iOS）</td></tr>
+      <tr><th>連絡先</th><td><a href="mailto:info@summitslead.jp">info@summitslead.jp</a></td></tr>
+      <tr><th>Web サイト</th><td>https://summitslead.jp/</td></tr>
+    </table>
+  </section>
+
+  <section id="contact">
+    <h2>お問い合わせ</h2>
+    <p class="lead">お仕事のご相談、アプリの不具合・ご要望などは、メールでお寄せください。</p>
+    <div class="contact">
+      <p><a href="mailto:info@summitslead.jp">info@summitslead.jp</a></p>
+      <p style="color:var(--sub);font-size:14px">返信までに数日いただくことがあります。アプリの不具合のご報告では、アプリ名・端末の機種名・起きたことをお書き添えください。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 SummitsLead.Tech</span>
+    <span>Google Play および Google Play ロゴは Google LLC の商標です。</span>
+  </div>
+</footer>
+
+</body>
+</html>
