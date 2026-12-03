@@ -113,12 +113,14 @@
   //   ?app       アプリの「山座ARを紹介する」の画面の QR
   //   ?app_link  アプリの「リンクを送る」
   //   ?app_photo アプリの撮影の後の「送る」
+  //   ?meta      Meta（Instagram・Facebook）の広告（2026-12-04 から）
   //   印なし     サイトから（summitslead_web）
   var TAGS = [
     { key: "app_photo", source: "app_photo", medium: "share" },
     { key: "app_link",  source: "app_link",  medium: "share" },
     { key: "app",       source: "app_qr",    medium: "qr" },
-    { key: "qr",        source: "card_qr",   medium: "qr" }
+    { key: "qr",        source: "card_qr",   medium: "qr" },
+    { key: "meta",      source: "meta",      medium: "paid" }
   ];
   var q = location.search;
   var src = "summitslead_web", med = "web";
