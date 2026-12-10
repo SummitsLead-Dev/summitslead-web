@@ -29,9 +29,10 @@
   main section{padding:28px 0 0}
   .get{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
   .get .free{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 12px;margin-bottom:10px}
+  .stores{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+  .get .badge{display:inline-block;line-height:0}
   .get .badge img{height:64px;width:auto}
-  .ios{margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:15px}
-  .ios b{display:block;font-size:16px;margin-bottom:2px}
+  .get .badge.apple img{height:48px;margin:8px}
   ul.feat{margin:0;padding-left:1.2em}
   ul.feat li{margin:4px 0}
   .shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
@@ -61,14 +62,11 @@
   <section>
     <div class="get">
       <div class="free">基本無料</div>
-      <div id="android">
+      <div class="stores">
+        <a class="badge apple" id="appStoreLink" href="https://apps.apple.com/jp/app/id6837045663"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Store からダウンロード" height="48"></a>
         <a class="badge" id="playLink" href="https://play.google.com/store/apps/details?id=jp.summitslead.sanza"><img src="../assets/google-play-badge-ja.png" alt="Google Play で手に入れよう" width="166" height="64"></a>
       </div>
-      <div class="ios" id="ios">
-        <b>iPhone 版は準備中です</b>
-        App Store で公開したら、このページから入手できるようになります。
-      </div>
-      <p id="moving" hidden style="margin:12px 0 0;color:var(--sub);font-size:14px">Google Play へ移動しています…</p>
+      <p id="moving" hidden style="margin:12px 0 0;color:var(--sub);font-size:14px"></p>
     </div>
   </section>
 
@@ -96,14 +94,14 @@
 <footer>
   <div class="wrap">
     <p>開発: <a href="../">SummitsLead.Tech</a> ・ <a href="https://messy-runner-b78.notion.site/AR-3eb0334c6143805d8e66c61c1cf126d2">プライバシーポリシー</a> ・ <a href="mailto:info@summitslead.jp">info@summitslead.jp</a></p>
-    <p>Google Play および Google Play ロゴは Google LLC の商標です。</p>
+    <p>Google Play および Google Play ロゴは Google LLC の商標です。Apple、Apple のロゴ、App Store は、米国その他の国で登録された Apple Inc. の商標です。</p>
   </div>
 </footer>
 
 <script>
 (function () {
-  // App Store で公開したら、ここに App Store の URL を入れる（空のあいだは「準備中」を出す）。
-  var IOS_URL = "";
+  // App Store の URL（2026-12-09 に公開）。
+  var IOS_URL = "https://apps.apple.com/jp/app/id6837045663";
   // App Store Connect のキャンペーンの数え（pt＝提供者の番号）。空のあいだは ct だけ付ける。
   var IOS_PT = "";
   var PLAY = "https://play.google.com/store/apps/details?id=jp.summitslead.sanza";
@@ -129,19 +127,24 @@
   }
   var play = PLAY + "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=" + med);
   document.getElementById("playLink").href = play;
-  var ios = IOS_URL ? IOS_URL + (IOS_URL.indexOf("?") < 0 ? "?" : "&") + (IOS_PT ? "pt=" + encodeURIComponent(IOS_PT) + "&" : "") + "ct=" + encodeURIComponent(src) : "";
+  var ios = IOS_URL + (IOS_URL.indexOf("?") < 0 ? "?" : "&") + (IOS_PT ? "pt=" + encodeURIComponent(IOS_PT) + "&" : "") + "ct=" + encodeURIComponent(src);
+  document.getElementById("appStoreLink").href = ios;
 
   var ua = navigator.userAgent || "";
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
+  var moving = document.getElementById("moving");
   if (isAndroid) {
-    document.getElementById("ios").hidden = true;
-    document.getElementById("moving").hidden = false;
+    document.getElementById("appStoreLink").hidden = true;
+    moving.textContent = "Google Play へ移動しています…";
+    moving.hidden = false;
     location.replace(play);
   } else if (isIOS) {
-    document.getElementById("android").hidden = true;
-    if (ios) { location.replace(ios); }
+    document.getElementById("playLink").hidden = true;
+    moving.textContent = "App Store へ移動しています…";
+    moving.hidden = false;
+    location.replace(ios);
   }
 })();
 </script>
