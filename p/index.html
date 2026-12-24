@@ -14,6 +14,7 @@
   .map{background:#1a73e8;color:#fff}
   .app{background:#fff;color:#222;border:1px solid #ccc}
   .note{font-size:13px;color:#666;margin-top:24px}
+  [hidden]{display:none!important}
   @media (prefers-color-scheme:dark){body{background:#17181b;color:#e8e8e8}.app{background:#222;color:#e8e8e8;border-color:#444}.note{color:#9a9a9a}}
 </style>
 </head>
@@ -22,10 +23,20 @@
   <h1>山座AR の地点のリンクです</h1>
   <div class="pt" id="pt">地点を読めませんでした</div>
   <a class="btn map" id="gmap" href="https://www.google.com/maps" hidden>Google マップで開く</a>
-  <a class="btn app" href="https://play.google.com/store/apps/details?id=jp.summitslead.sanza">山座AR を入手する（Google Play）</a>
-  <p class="note">山座AR が入っている端末では、このリンクを押すと山座AR で開きます。</p>
+  <a class="btn app" id="appStore" href="https://apps.apple.com/jp/app/id6837045663?ct=point_link">山座AR を入手する（App Store）</a>
+  <a class="btn app" id="play" href="https://play.google.com/store/apps/details?id=jp.summitslead.sanza">山座AR を入手する（Google Play）</a>
+  <p class="note" id="openNote">山座AR が入っている Android の端末では、このリンクを押すと山座AR で開きます。</p>
 </main>
 <script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    if (/Android/i.test(ua)) {
+      document.getElementById("appStore").hidden = true;
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      document.getElementById("play").hidden = true;
+      document.getElementById("openNote").hidden = true;
+    }
+  })();
   (function () {
     var ll = new URLSearchParams(location.search).get("ll") || "";
     var m = ll.match(/^(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
